@@ -1,0 +1,594 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Alarm</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #0b1220;
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 15px;
+}
+
+.container {
+    width: 100%;
+    max-width: 430px;
+    background: #151f32;
+    border: 1px solid #26354e;
+    border-radius: 24px;
+    padding: 25px;
+    box-shadow: 0 20px 60px #00000050;
+}
+
+/* HEADER */
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo {
+    width: 45px;
+    height: 45px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+}
+
+.brand h2 {
+    font-size: 19px;
+    letter-spacing: 1px;
+}
+
+.brand p {
+    color: #8da0bb;
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+.online {
+    background: #123b35;
+    color: #4ade80;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+/* CLOCK */
+
+.clock-card {
+    background: linear-gradient(145deg, #1d3151, #17243a);
+    border: 1px solid #304866;
+    border-radius: 20px;
+    padding: 28px 15px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.clock-label {
+    color: #9bb1cc;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.clock {
+    font-size: clamp(45px, 12vw, 59px);
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+}
+
+.date {
+    color: #9bb1cc;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+/* SECTION */
+
+.section-title {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 13px;
+    color: #e2e8f0;
+}
+
+.setting-card {
+    background: #1c2a40;
+    border: 1px solid #2b3c56;
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 18px;
+}
+
+input[type="time"] {
+    width: 100%;
+    background: #101b2d;
+    color: #fff;
+    border: 1px solid #344966;
+    border-radius: 11px;
+    padding: 15px;
+    font-size: 23px;
+    outline: none;
+    color-scheme: dark;
+}
+
+input[type="time"]:focus {
+    border-color: #3b82f6;
+}
+
+/* DAYS */
+
+.days {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 9px;
+}
+
+.days label {
+    background: #101b2d;
+    color: #a8b7ca;
+    border: 1px solid #34445c;
+    border-radius: 10px;
+    padding: 11px 5px;
+    text-align: center;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.days label:has(input:checked) {
+    background: #2563eb;
+    border-color: #60a5fa;
+    color: white;
+}
+
+.days input {
+    display: none;
+}
+
+/* BUTTONS */
+
+button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+#toggleBtn {
+    background: linear-gradient(135deg, #2563eb, #0891b2);
+    color: white;
+    box-shadow: 0 5px 15px #2563eb35;
+}
+
+#toggleBtn:hover {
+    filter: brightness(1.15);
+}
+
+#stopBtn {
+    display: none;
+    background: #dc2626;
+    color: white;
+    margin-top: 12px;
+}
+
+/* STATUS */
+
+.status-card {
+    background: #101b2d;
+    border: 1px solid #2b3c56;
+    border-radius: 14px;
+    padding: 15px;
+    margin-top: 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.status-icon {
+    width: 38px;
+    height: 38px;
+    background: #263951;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.status-info {
+    flex: 1;
+}
+
+.status-info p {
+    font-size: 12px;
+    color: #8da0bb;
+    margin-bottom: 4px;
+}
+
+.status-info strong {
+    font-size: 13px;
+    color: #e2e8f0;
+}
+
+#message {
+    color: #f87171;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 15px;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    color: #64748b;
+    font-size: 11px;
+    margin-top: 23px;
+}
+
+@media(max-width: 380px) {
+    .container {
+        padding: 18px;
+    }
+
+    .days {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <div class="brand">
+            <div class="logo">◷</div>
+            <div>
+                <h2>SMART ALARM</h2>
+                <p>YOUR PERSONAL WAKE UP ASSISTANT</p>
+            </div>
+        </div>
+
+        <div class="online">● READY</div>
+    </div>
+
+    <!-- DIGITAL CLOCK -->
+    <div class="clock-card">
+        <div class="clock-label">CURRENT TIME</div>
+        <div class="clock" id="clock">00:00:00</div>
+        <div class="date" id="date"></div>
+    </div>
+
+    <!-- TIME SETTING -->
+    <div class="section-title">Pengaturan Alarm</div>
+
+    <div class="setting-card">
+        <div class="section-title">◷ Waktu Alarm</div>
+        <input type="time" id="alarmTime">
+    </div>
+
+    <!-- DAY SETTING -->
+    <div class="section-title">Hari Pengulangan</div>
+
+    <div class="setting-card">
+        <div class="days">
+            <label><input type="checkbox" value="1">Sen</label>
+            <label><input type="checkbox" value="2">Sel</label>
+            <label><input type="checkbox" value="3">Rab</label>
+            <label><input type="checkbox" value="4">Kam</label>
+            <label><input type="checkbox" value="5">Jum</label>
+            <label><input type="checkbox" value="6">Sab</label>
+            <label><input type="checkbox" value="0">Min</label>
+        </div>
+    </div>
+
+    <!-- MAIN BUTTON -->
+    <button id="toggleBtn" onclick="toggleAlarm()">
+        AKTIFKAN ALARM
+    </button>
+
+    <button id="stopBtn" onclick="stopAlarm()">
+        STOP ALARM
+    </button>
+
+    <!-- STATUS -->
+    <div class="status-card">
+        <div class="status-icon" id="statusIcon">◷</div>
+
+        <div class="status-info">
+            <p>Status Alarm</p>
+            <strong id="status">Alarm belum aktif</strong>
+        </div>
+    </div>
+
+    <div id="message"></div>
+
+    <div class="footer">
+        SMART ALARM APPLICATION • 2026
+    </div>
+
+</div>
+
+<script>
+
+let alarmActive = false;
+let ringing = false;
+let lastTriggered = "";
+
+let audioContext = null;
+let oscillator = null;
+let gainNode = null;
+let soundTimer = null;
+
+const dayNames = [
+    "Minggu", "Senin", "Selasa",
+    "Rabu", "Kamis", "Jumat", "Sabtu"
+];
+
+// UPDATE JAM DAN TANGGAL
+function updateClock() {
+
+    const now = new Date();
+
+    document.getElementById("clock").textContent =
+        now.toLocaleTimeString("id-ID", {
+            hour12: false
+        });
+
+    document.getElementById("date").textContent =
+        now.toLocaleDateString("id-ID", {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        });
+
+    checkAlarm(now);
+}
+
+// AKTIFKAN DAN MATIKAN ALARM
+async function toggleAlarm() {
+
+    const time = document.getElementById("alarmTime").value;
+
+    const selectedDays = document.querySelectorAll(
+        ".days input:checked"
+    );
+
+    if (!alarmActive) {
+
+        if (!time) {
+            alert("Atur waktu alarm terlebih dahulu!");
+            return;
+        }
+
+        if (selectedDays.length === 0) {
+            alert("Pilih minimal satu hari!");
+            return;
+        }
+
+        try {
+            const AudioContextClass =
+                window.AudioContext ||
+                window.webkitAudioContext;
+
+            if (AudioContextClass) {
+                audioContext = new AudioContextClass();
+                await audioContext.resume();
+            } else {
+                alert("Browser tidak mendukung audio alarm.");
+                return;
+            }
+
+        } catch (error) {
+            alert("Audio tidak dapat diaktifkan.");
+            return;
+        }
+
+        alarmActive = true;
+
+        document.getElementById("toggleBtn").textContent =
+            "MATIKAN ALARM";
+
+        document.getElementById("toggleBtn").style.background =
+            "#dc2626";
+
+        const days = Array.from(selectedDays)
+            .map(input => dayNames[Number(input.value)]);
+
+        document.getElementById("status").textContent =
+            time + " | " + days.join(", ");
+
+        document.getElementById("statusIcon").textContent = "✓";
+
+    } else {
+
+        alarmActive = false;
+
+        stopAlarm();
+
+        document.getElementById("toggleBtn").textContent =
+            "AKTIFKAN ALARM";
+
+        document.getElementById("toggleBtn").style.background =
+            "linear-gradient(135deg, #2563eb, #0891b2)";
+
+        document.getElementById("status").textContent =
+            "Alarm belum aktif";
+
+        document.getElementById("statusIcon").textContent = "◷";
+    }
+}
+
+// MEMERIKSA KONDISI ALARM
+function checkAlarm(now) {
+
+    if (!alarmActive || ringing) return;
+
+    const time = document.getElementById("alarmTime").value;
+
+    const selectedDays = Array.from(
+        document.querySelectorAll(".days input:checked")
+    ).map(input => Number(input.value));
+
+    const currentDay = now.getDay();
+
+    const currentTime =
+        String(now.getHours()).padStart(2, "0") + ":" +
+        String(now.getMinutes()).padStart(2, "0");
+
+    const A = alarmActive;
+    const B = currentTime === time;
+    const C = selectedDays.includes(currentDay);
+
+    // LOGIKA BOOLEAN
+    // P = A AND B AND C
+    const P = A && B && C;
+
+    const triggerKey =
+        now.getFullYear() + "-" +
+        now.getMonth() + "-" +
+        now.getDate() + "-" + time;
+
+    if (P && triggerKey !== lastTriggered) {
+
+        lastTriggered = triggerKey;
+        startAlarm();
+    }
+}
+
+// MEMULAI ALARM
+function startAlarm() {
+
+    if (!audioContext) return;
+
+    ringing = true;
+
+    document.getElementById("message").textContent =
+        "ALARM BERBUNYI! WAKTUNYA BANGUN!";
+
+    document.getElementById("stopBtn").style.display =
+        "block";
+
+    document.getElementById("status").textContent =
+        "Alarm sedang berbunyi!";
+
+    document.getElementById("statusIcon").textContent = "🔔";
+
+    playSound();
+}
+
+// MEMUTAR SUARA ALARM
+function playSound() {
+
+    if (!ringing || !audioContext) return;
+
+    oscillator = audioContext.createOscillator();
+    gainNode = audioContext.createGain();
+
+    oscillator.type = "square";
+    oscillator.frequency.value = 880;
+
+    gainNode.gain.value = 0.12;
+
+    oscillator.connect(gainNode);
+    gainNode.connect(audioContext.destination);
+
+    oscillator.start();
+
+    soundTimer = setTimeout(() => {
+
+        if (oscillator) {
+            try {
+                oscillator.stop();
+            } catch (error) {}
+
+            oscillator = null;
+        }
+
+        if (ringing) {
+            soundTimer = setTimeout(playSound, 300);
+        }
+
+    }, 500);
+}
+
+// MENGHENTIKAN ALARM
+function stopAlarm() {
+
+    ringing = false;
+
+    clearTimeout(soundTimer);
+
+    if (oscillator) {
+        try {
+            oscillator.stop();
+        } catch (error) {}
+
+        oscillator = null;
+    }
+
+    document.getElementById("message").textContent = "";
+
+    document.getElementById("stopBtn").style.display =
+        "none";
+
+    document.getElementById("statusIcon").textContent =
+        alarmActive ? "✓" : "◷";
+
+    if (alarmActive) {
+        document.getElementById("status").textContent =
+            "Alarm aktif kembali";
+    }
+}
+
+// UPDATE SETIAP DETIK
+setInterval(updateClock, 1000);
+
+updateClock();
+
+</script>
+
+</body>
+</html>
