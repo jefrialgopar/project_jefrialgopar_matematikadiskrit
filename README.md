@@ -1,0 +1,1 @@
+# project_jefrialgopar_matematikadiskrit
